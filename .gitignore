@@ -1,0 +1,20 @@
+# Дані MMC ніколи не потрапляють у репозиторій
+data/
+*.xlsx
+*.xlsm
+*.xls
+*.xlsb
+*.csv
+*.pdf
+*.docx
+*.doc
+*.pptx
+*.msg
+*.eml
+*.zip
+
+# Службове
+__pycache__/
+*.pyc
+.DS_Store
+~$*

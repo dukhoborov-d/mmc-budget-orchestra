@@ -1,0 +1,49 @@
+# Адреси для скриптів перевірки. Заповнюється при першому запуску з актуального файлу.
+# Поки секція має enabled: false, перевірка звітує "не налаштовано".
+
+year_2027:
+  # Аркуші, де дозволено змінювати лише 2027; діапазон колонок 2027 на кожному
+  sheets: {}          # приклад: {"P&L": "D:O", "BS": "D:O", "CF": "D:O"}
+
+errors:
+  enabled: true       # працює без налаштувань: шукає #REF!, #VALUE! тощо на всіх аркушах
+
+hardcodes:
+  enabled: false
+  # Діапазони, де мають бути лише формули
+  ranges: []          # приклад: ["P&L!D10:O80", "CF!D5:O60"]
+  ignore_rows_with_label: ["Курс", "Rate", "Lead time"]
+
+balance:
+  enabled: false
+  sheet: ""
+  total_assets_row: 0
+  total_equity_liabilities_row: 0
+  columns: ""         # приклад: "D:O"
+  tolerance: 1
+
+cashflow:
+  enabled: false
+  cf_sheet: ""
+  net_cf_row: 0
+  bs_sheet: ""
+  cash_row: 0
+  columns: ""
+  opening_cash_cell: ""   # залишок на 31.12.2026
+  tolerance: 1
+
+fifo_coverage:
+  enabled: false
+  sheet: ""
+  uncovered_label: ""   # як у файлі позначено продаж без покриття
+  model_col: ""
+  columns: ""
+
+units:
+  enabled: false
+  # Пари діапазонів, де штуки мають збігатися
+  pairs: []           # приклад: [["Quantity Price  2027!D20:O60", "FIFO MC 2027!E10:P50"]]
+
+refs_after_2027:
+  enabled: false
+  sheets_2028_2029: []    # аркуші 2028–2029, чиї посилання на 2027 треба перевіряти
