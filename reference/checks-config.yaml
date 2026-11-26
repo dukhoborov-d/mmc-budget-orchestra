@@ -8,6 +8,10 @@ year_2027:
 errors:
   enabled: true       # працює без налаштувань: шукає #REF!, #VALUE! тощо на всіх аркушах
 
+assumptions_isolated:
+  enabled: true       # працює без налаштувань
+  sheet: "Assumptions 2027"
+
 hardcodes:
   enabled: false
   # Діапазони, де мають бути лише формули

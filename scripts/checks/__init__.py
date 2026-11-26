@@ -107,8 +107,29 @@ def refs_after_2027(s, wb_v, wb_f, cfg):
     return out
 
 
+ASSUMPTIONS_SHEET = "Assumptions 2027"
+
+
+def assumptions_isolated(section, wb_v, wb_f, cfg):
+    """Вкладка припущень ізольована: модель на неї не посилається, у ній самій немає формул."""
+    name = section.get("sheet", ASSUMPTIONS_SHEET)
+    out = []
+    for ws in wb_f.worksheets:
+        for row in ws.iter_rows():
+            for c in row:
+                v = c.value
+                if not (isinstance(v, str) and v.startswith("=")):
+                    continue
+                if ws.title == name:
+                    out.append(f"{name}!{c.coordinate}: формула у вкладці припущень")
+                elif name.lower() in v.lower():
+                    out.append(f"{ws.title}!{c.coordinate}: посилається на «{name}»")
+    return out
+
+
 CHECKS = {
     "errors": errors,
+    "assumptions_isolated": assumptions_isolated,
     "hardcodes": hardcodes,
     "balance": balance,
     "cashflow": cashflow,

@@ -95,7 +95,16 @@
 ## 7. Ключові правила (деталі в `CLAUDE.md`)
 
 - Курси лише з API НБУ.
-- У файлі Excel жодних коментарів; припущення — окремим списком у чаті та в реєстрі.
+- У файлі Excel жодних коментарів у клітинках; припущення — у вкладці «Assumptions 2027» (див. нижче) і списком у чаті.
+
+### Вкладка «Assumptions 2027»
+
+Реєстр припущень містить суми, тому в репозиторій не потрапляє. Він живе в самому бюджетному файлі окремою вкладкою «Assumptions 2027» і переходить між чатами разом з файлом.
+
+- Вкладка ізольована: модель на неї не посилається, і вона не посилається на модель. Лише текст і числа. Перевірка `assumptions_isolated` стежить за цим.
+- Колонки — як у `templates/assumptions-register.md`; також рішення й заборони Дмитра («не чіпати», «з травня, а не з квітня») з датою.
+- Оновлюється на кожній точці затвердження і після кожної точкової зміни.
+- Після завершення проєкту: зберегти копію вкладки окремим файлом в архів → видалити вкладку → прогнати перевірки (немає #REF).
 - Назви моделей — бюджетні, за `reference/model-dictionary.md`.
 - FIFO: спершу залишок на 31.12.2026, далі замовлення 2027. Японія — 3 місяці доставки, FUSO з Європи — 1 місяць.
 - Після кожної зміни — перерахунок, відновлення externalLink, перевірка помилок.
@@ -138,7 +147,7 @@ ARCHITECTURE.md   CLAUDE.md   README.md   STATUS.md   .gitignore
 .claude/skills/    excel-mmc
 .claude/commands/  budget, change, check, memo
 scripts/           nbu_rates, fix_externallinks, recalc, dump_sheets, run_checks
-scripts/checks/    errors, hardcodes, balance, cashflow, fifo_coverage, units, refs_after_2027
+scripts/checks/    errors, assumptions_isolated, hardcodes, balance, cashflow, fifo_coverage, units, refs_after_2027
 reference/         model-map, model-dictionary, voice-glossary, lead-times, fifo-rules, ifrs-notes,
                    checks-config.yaml
 templates/         assumptions-register, memo
